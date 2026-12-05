@@ -1,10 +1,10 @@
 # ☀️ Speaksun
 
-[![🏆 Winner](https://img.shields.io/badge/🏆%20Winner-Startup%20Thailand%20League%202024-gold)]()
-[![Status: Deprecated](https://img.shields.io/badge/Status-Deprecated-lightgrey)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform: Web](https://img.shields.io/badge/Platform-Web-blue)]()
-[![Version](https://img.shields.io/github/v/release/ARTTTT-TTTT/speaksun)](https://github.com/ARTTTT-TTTT/speaksun/releases)
+**Project context:** Academic project. No longer in active development.
+
+![🏆 Winner](https://img.shields.io/badge/🏆%20Winner-Startup%20Thailand%20League%202024-gold)
+![Platform: Web](https://img.shields.io/badge/Platform-Web-blue)
+[![Version](https://img.shields.io/github/v/release/thanaphatpanmas/speaksun)](https://github.com/thanaphatpanmas/speaksun/releases)
 
 > **Speaksun** is a web-based application designed to assist children with speech articulation difficulties. The system leverages AI to analyze speech and provide tailored pronunciation exercises, helping improve clarity and communication skills in a fun and engaging way.
 
