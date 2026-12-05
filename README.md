@@ -1,31 +1,54 @@
 # ☀️ Speaksun
 
-**Project context:** Academic project. No longer in active development.
+<p><img src="client-ts/public/logo.png" alt="Speaksun logo" width="180"></p>
 
-![🏆 Winner](https://img.shields.io/badge/🏆%20Winner-Startup%20Thailand%20League%202024-gold)
-![Platform: Web](https://img.shields.io/badge/Platform-Web-blue)
-[![Version](https://img.shields.io/github/v/release/thanaphatpanmas/speaksun)](https://github.com/thanaphatpanmas/speaksun/releases)
+**A web app that guides children through speech practice, from choosing a sound to seeing feedback on a recording.**
 
-> **Speaksun** is a web-based application designed to assist children with speech articulation difficulties. The system leverages AI to analyze speech and provide tailored pronunciation exercises, helping improve clarity and communication skills in a fun and engaging way.
+[![Startup Thailand League 2024 national finalist](https://img.shields.io/badge/Startup%20Thailand%20League%202024-National%20Finalist-eaa638)](https://www.dailynews.co.th/news/3703668/)
+[![Speaksun release](https://img.shields.io/github/v/release/thanaphatpanmas/speaksun?color=eaa638)](https://github.com/thanaphatpanmas/speaksun/releases)
 
----
+> **Status** · Academic project · Discontinued
 
-## 🏆 Awards & Recognition
+![Speaksun dashboard with four exercises and progress indicators](docs/exercise-dashboard.png)
 
-- 🥇 **Winner - Startup Thailand League 2024: Pitching Championship**
-  - Represented by **Team #13 Start noww**, Prince of Songkla University
-  - Selected as the **top startup** among more than **250 teams** nationwide
-  - Presented **Speaksun**, a speech therapy support platform for children with articulation disorders, designed to enhance accessibility and engagement through AI-powered tools
+*Exercise dashboard captured from the app with sample data.*
 
----
+## 🎙️ How Speech Practice Works
+
+1. **Choose an exercise.** Browse speech exercises and select a target sound to practice.
+2. **Record an attempt.** Use the browser microphone to submit a recording from the exercise.
+3. **Review the feedback.** The API extracts audio features and uses a logistic regression model to classify an attempt. The app shows the result as practice feedback.
+4. **Track progress.** The app stores practice progress by exercise so users can return to it.
+
+## 🏆 Recognition
+
+Speaksun was presented by **Start noww** from Prince of Songkla University, one of **14 national finalists** at the Startup Thailand League 2024 Pitching Championship. [Competition results and finalist list](https://www.dailynews.co.th/news/3703668/)
 
 ## 🛠️ Tech Stack
 
-| Technology   | Icon                                                                                                                  |
-| ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| TypeScript   | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)     |
-| Python       | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)                 |
-| Next.js      | ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)              |
-| Tailwind CSS | ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white) |
-| FastAPI      | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)              |
-| MongoDB      | ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)              |
+| Layer | Technology |
+| --- | --- |
+| [Web app](client-ts/) | Next.js, TypeScript, and Tailwind CSS |
+| [API](server-py/) | FastAPI, Python, and MongoDB |
+| [Speech analysis](server-py/src/routers/file_upload.py) | librosa and logistic regression |
+
+## 🚀 Getting Started
+
+1. Provision a local MongoDB instance and configure `server-py/.env` from the [API environment example](server-py/.env.example). For Google sign-in, use an OAuth app you control.
+2. From the repository root, start the API in an activated Python virtual environment.
+
+```bash
+cd server-py
+pip install -r requirements.txt
+uvicorn src.main:app --reload --port 8001
+```
+
+3. Copy the [client environment example](client-ts/.env.example) to `client-ts/.env.local` and set `NEXT_PUBLIC_FASTAPI_URL` to `http://127.0.0.1:8001`. In [client-ts/next.config.js](client-ts/next.config.js), change the local exercise image port from `8000` to `8001` to match the API. In another terminal from the repository root, start the web app.
+
+```bash
+cd client-ts
+npm install --legacy-peer-deps
+npm run dev
+```
+
+Open `http://localhost:8000` for the app. [Browse releases](https://github.com/thanaphatpanmas/speaksun/releases).
